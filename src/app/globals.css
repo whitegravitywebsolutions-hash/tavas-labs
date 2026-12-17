@@ -76,6 +76,8 @@ body {
   mix-blend-mode: screen;
   background: transparent;
   pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at center, black 46%, transparent 76%);
+  mask-image: radial-gradient(circle at center, black 46%, transparent 76%);
 }
 
 @media (prefers-reduced-motion: reduce) {

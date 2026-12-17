@@ -156,7 +156,7 @@ export default function HeroSection() {
                 rotateX: { type: "spring", stiffness: 140, damping: 18 },
                 rotateY: { type: "spring", stiffness: 140, damping: 18 },
               }}
-              className="relative h-[360px] w-full sm:h-[440px] lg:h-[500px] overflow-hidden rounded-3xl"
+              className="relative h-[400px] w-full sm:h-[480px] lg:h-[560px] mix-blend-screen"
             >
               <video
                 src="/videos/tavas-hero.mp4"
@@ -164,7 +164,7 @@ export default function HeroSection() {
                 loop
                 muted
                 playsInline
-                className="hero-chip-video h-full w-full object-contain"
+                className="hero-chip-video h-full w-full scale-125 object-contain"
               />
             </motion.div>
           </div>
