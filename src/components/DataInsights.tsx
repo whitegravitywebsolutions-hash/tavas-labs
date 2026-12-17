@@ -10,8 +10,8 @@ import {
   XAxis,
   YAxis,
   Tooltip,
-  BarChart,
-  Bar,
+  PieChart,
+  Pie,
   Cell,
 } from "recharts";
 
@@ -24,11 +24,10 @@ const performanceData = [
   { month: "Jun", value: 92 },
 ];
 
-const sectorData = [
-  { name: "Govt", value: 84, color: "#FF781F" },
-  { name: "Industry", value: 68, color: "#F59E0B" },
-  { name: "Academia", value: 91, color: "#168BFF" },
-  { name: "Energy", value: 76, color: "#38BDF8" },
+const growthData = [
+  { name: "Growth", value: 46, color: "#FF781F" },
+  { name: "Efficiency", value: 32, color: "#168BFF" },
+  { name: "Innovation", value: 22, color: "#38BDF8" },
 ];
 
 export default function DataInsights() {
@@ -136,13 +135,27 @@ export default function DataInsights() {
                 </div>
               </div>
 
-              {/* Impact by Sector */}
-              <div className="md:col-span-5 rounded-xl border border-white/10 bg-[#071426]/80 p-4">
-                <p className="mb-3 text-xs font-semibold text-[#F5F7FA]">Impact by Sector</p>
-                <div className="h-52 w-full">
+              {/* Growth Donut Chart */}
+              <div className="md:col-span-5 rounded-xl border border-white/10 bg-[#071426]/80 p-4 flex flex-col justify-between">
+                <p className="mb-2 text-xs font-semibold text-[#F5F7FA]">Impact by Sector</p>
+                <div className="h-40 w-full">
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={sectorData}>
-                      <XAxis dataKey="name" stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />
+                    <PieChart>
+                      <Pie
+                        data={growthData}
+                        dataKey="value"
+                        nameKey="name"
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={38}
+                        outerRadius={58}
+                        paddingAngle={4}
+                        stroke="none"
+                      >
+                        {growthData.map((entry, idx) => (
+                          <Cell key={idx} fill={entry.color} />
+                        ))}
+                      </Pie>
                       <Tooltip
                         contentStyle={{
                           backgroundColor: "#0B192A",
@@ -152,13 +165,19 @@ export default function DataInsights() {
                           color: "#F5F7FA",
                         }}
                       />
-                      <Bar dataKey="value" radius={[6, 6, 0, 0]}>
-                        {sectorData.map((entry, idx) => (
-                          <Cell key={idx} fill={entry.color} />
-                        ))}
-                      </Bar>
-                    </BarChart>
+                    </PieChart>
                   </ResponsiveContainer>
+                </div>
+                <div className="flex items-center justify-center gap-4 text-[11px] text-[#A5B1C2]">
+                  {growthData.map((item) => (
+                    <span key={item.name} className="flex items-center gap-1.5">
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: item.color }}
+                      />
+                      {item.name}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
