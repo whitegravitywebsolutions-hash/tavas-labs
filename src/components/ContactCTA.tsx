@@ -18,26 +18,19 @@ export default function ContactCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65 }}
-          className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#071426] p-8 sm:p-12 lg:p-16 shadow-2xl"
+          className="rounded-3xl border border-white/15 bg-[#071426]/95 p-8 sm:p-12 lg:p-14 shadow-2xl"
         >
-          {/* Background Earth Horizon Image */}
-          <Image
-            src="/images/contact-earth.jpg"
-            alt="Earth orbital horizon"
-            fill
-            className="object-cover object-left opacity-80 brightness-110"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#030914]/25 via-[#071426]/55 to-[#030914]/85" />
-
-          <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            {/* Left */}
-            <div className="lg:col-span-7 space-y-5">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#FF781F] uppercase">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            {/* Left: High-contrast text & CTAs */}
+            <div className="lg:col-span-6 space-y-5">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#FF781F]/30 bg-[#0B192A] px-3.5 py-1 text-[11px] font-semibold tracking-[0.2em] text-[#FF781F] uppercase">
                 Engage Us
-              </p>
+              </div>
+
               <h2 className="text-3xl font-bold tracking-tight text-[#F5F7FA] sm:text-4xl leading-tight">
-                Ready to Shape a Smarter Future?
+                Ready to Shape a <span className="text-[#FF781F]">Smarter Future?</span>
               </h2>
+
               <p className="max-w-xl text-sm sm:text-base text-[#A5B1C2] leading-relaxed">
                 Whether you&apos;re a government body, industrial enterprise, or academic
                 institution — we start every engagement with a no-obligation discovery session
@@ -56,7 +49,7 @@ export default function ContactCTA() {
                 </a>
                 <Link
                   href="/capabilities"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0B192A]/80 px-6 py-3 text-xs font-semibold text-[#F5F7FA] hover:border-[#FF781F]/60 transition-all"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#0B192A] px-6 py-3 text-xs font-semibold text-[#F5F7FA] hover:border-[#FF781F]/60 transition-all"
                 >
                   Download Capability Brief
                   <Download className="h-3.5 w-3.5 text-[#FF781F]" />
@@ -64,13 +57,22 @@ export default function ContactCTA() {
               </div>
             </div>
 
-            {/* Right: Highlighted Email Card */}
-            <div className="lg:col-span-5">
-              <div className="glass-card rounded-2xl border border-white/15 bg-[#0B192A]/90 p-6 sm:p-8 shadow-xl">
+            {/* Right: Clean Visual + Email Card */}
+            <div className="lg:col-span-6 space-y-5">
+              <div className="relative h-40 w-full overflow-hidden rounded-2xl border border-white/10">
+                <Image
+                  src="/images/contact-earth.jpg"
+                  alt="Earth orbital horizon"
+                  fill
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="rounded-2xl border border-white/15 bg-[#0B192A] p-6 shadow-xl">
                 {submitted ? (
-                  <div className="py-6 text-center space-y-3">
-                    <CheckCircle2 className="mx-auto h-10 w-10 text-[#FF781F]" />
-                    <h3 className="text-lg font-semibold text-[#F5F7FA]">Brief on the way</h3>
+                  <div className="py-4 text-center space-y-2">
+                    <CheckCircle2 className="mx-auto h-9 w-9 text-[#FF781F]" />
+                    <h3 className="text-base font-semibold text-[#F5F7FA]">Brief on the way</h3>
                     <p className="text-xs text-[#A5B1C2]">
                       We&apos;ve received <span className="text-[#F5F7FA]">{email}</span> and will
                       reach out within 24 hours.
@@ -82,32 +84,30 @@ export default function ContactCTA() {
                       e.preventDefault();
                       if (email.trim()) setSubmitted(true);
                     }}
-                    className="space-y-4"
+                    className="space-y-3.5"
                   >
                     <div>
-                      <h3 className="text-lg font-semibold text-[#F5F7FA]">Leave your email</h3>
-                      <p className="mt-1 text-xs text-[#A5B1C2] leading-relaxed">
-                        We&apos;ll send you a brief on how TAVAS Labs has approached similar
-                        challenges in your sector.
+                      <h3 className="text-base font-semibold text-[#F5F7FA]">Leave your email</h3>
+                      <p className="mt-1 text-xs text-[#A5B1C2]">
+                        We&apos;ll send you a brief on how TAVAS Labs approaches challenges in your sector.
                       </p>
                     </div>
-                    <input
-                      required
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="your@email.com"
-                      className="w-full rounded-xl border border-white/15 bg-[#071426] px-4 py-3 text-sm text-[#F5F7FA] placeholder-[#A5B1C2]/50 focus:border-[#FF781F] focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      className="w-full rounded-xl bg-[#FF781F] py-3 text-xs font-semibold text-white shadow-[0_0_20px_rgba(255,120,31,0.35)] hover:bg-[#ff8a3d] transition-all"
-                    >
-                      Get in touch
-                    </button>
-                    <p className="text-[11px] text-[#A5B1C2]/70">
-                      We typically respond within 24 hours. All discussions are covered by NDA on request.
-                    </p>
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                      <input
+                        required
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="your@email.com"
+                        className="w-full rounded-xl border border-white/15 bg-[#071426] px-4 py-2.5 text-sm text-[#F5F7FA] placeholder-[#A5B1C2]/50 focus:border-[#FF781F] focus:outline-none"
+                      />
+                      <button
+                        type="submit"
+                        className="shrink-0 rounded-xl bg-[#FF781F] px-5 py-2.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(255,120,31,0.35)] hover:bg-[#ff8a3d] transition-all"
+                      >
+                        Get in touch
+                      </button>
+                    </div>
                   </form>
                 )}
               </div>
