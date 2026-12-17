@@ -103,7 +103,7 @@ export default function DataInsights() {
               {/* Performance Overview */}
               <div className="md:col-span-7 rounded-xl border border-white/10 bg-[#071426]/80 p-4">
                 <p className="mb-3 text-xs font-semibold text-[#F5F7FA]">Performance Overview</p>
-                <div className="h-44 w-full">
+                <div className="h-52 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={performanceData}>
                       <defs>
@@ -139,7 +139,7 @@ export default function DataInsights() {
               {/* Impact by Sector */}
               <div className="md:col-span-5 rounded-xl border border-white/10 bg-[#071426]/80 p-4">
                 <p className="mb-3 text-xs font-semibold text-[#F5F7FA]">Impact by Sector</p>
-                <div className="h-44 w-full">
+                <div className="h-52 w-full">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={sectorData}>
                       <XAxis dataKey="name" stroke="#64748b" fontSize={11} tickLine={false} axisLine={false} />

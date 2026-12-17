@@ -52,7 +52,7 @@ export default function WhoWeServe() {
                   fill
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#030914] via-[#030914]/35 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#030914]/85 via-[#030914]/20 to-transparent transition-opacity duration-300 group-hover:opacity-70" />
                 <div className="absolute bottom-0 left-0 right-0 flex items-center justify-between p-5">
                   <h3 className="text-base font-semibold text-[#F5F7FA]">
                     {sector.title}

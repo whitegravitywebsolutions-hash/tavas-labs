@@ -55,11 +55,11 @@ export default function FourPillars() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="glass-card glass-card-hover group flex flex-col justify-between rounded-2xl p-6"
+                className="glass-card glass-card-hover group flex flex-col justify-between rounded-2xl p-7"
               >
                 <div>
-                  <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[#FF781F]/30 bg-[#071426] text-[#FF781F] transition-transform duration-300 group-hover:scale-110">
-                    <Icon className="h-6 w-6" />
+                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl border border-[#FF781F]/30 bg-[#071426] text-[#FF781F] transition-transform duration-300 group-hover:scale-110">
+                    <Icon className="h-7 w-7" />
                   </div>
                   <h3 className="mb-2.5 text-lg font-semibold text-[#F5F7FA]">
                     {pillar.title}

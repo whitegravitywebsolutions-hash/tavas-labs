@@ -111,7 +111,7 @@ export default function ServiceLines() {
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#030914] via-[#030914]/60 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#030914]/85 via-[#030914]/20 to-transparent transition-opacity duration-300 group-hover:opacity-70" />
               <div className="relative z-10 flex h-full flex-col justify-between p-6">
                 <span className="text-3xl font-bold text-white/30">{item.num}</span>
                 <div>

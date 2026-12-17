@@ -62,7 +62,7 @@ export default function FiveCStrategy() {
             transition={{ duration: 0.7 }}
             className="lg:col-span-4 flex justify-center"
           >
-            <div className="relative h-[320px] w-[320px] sm:h-[360px] sm:w-[360px]">
+            <div className="relative h-[360px] w-[360px] sm:h-[400px] sm:w-[400px]">
               {/* Connecting SVG */}
               <svg
                 viewBox="0 0 360 360"
@@ -109,10 +109,10 @@ export default function FiveCStrategy() {
                     style={{ left: node.x, top: node.y }}
                     className="group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1.5"
                   >
-                    <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#071426] text-[#FF781F] shadow-lg transition-all group-hover:scale-110 group-hover:border-[#FF781F]">
-                      <Icon className="h-4 w-4" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-[#071426] text-[#FF781F] shadow-lg transition-all group-hover:scale-110 group-hover:border-[#FF781F]">
+                      <Icon className="h-5 w-5" />
                     </div>
-                    <span className="text-[11px] font-medium text-[#F5F7FA] whitespace-nowrap">
+                    <span className="text-xs sm:text-sm font-medium text-[#F5F7FA] whitespace-nowrap">
                       {node.label}
                     </span>
                   </div>

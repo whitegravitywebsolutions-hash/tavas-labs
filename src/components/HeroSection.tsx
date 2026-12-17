@@ -61,7 +61,7 @@ export default function HeroSection() {
               Civilizational Intelligence
             </div>
 
-            <h1 className="hero-stagger text-4xl font-bold tracking-tight text-[#F5F7FA] sm:text-5xl lg:text-6xl leading-[1.1]">
+            <h1 className="hero-stagger text-5xl font-bold tracking-tight text-[#F5F7FA] sm:text-6xl lg:text-7xl leading-[1.08]">
               Intelligence by{" "}
               <span className="relative inline-block min-w-[220px] sm:min-w-[280px] text-[#FF781F]">
                 <AnimatePresence mode="wait">
@@ -136,6 +136,17 @@ export default function HeroSection() {
           {/* Right Column: Interactive 3D Globe */}
           <div className="lg:col-span-6">
             <EarthGlobe />
+          </div>
+        </div>
+
+        {/* Centered Animated Scroll Indicator */}
+        <div className="mt-8 flex justify-center">
+          <div className="flex h-10 w-6 items-start justify-center rounded-full border border-white/25 bg-[#071426]/60 p-1.5">
+            <motion.span
+              animate={{ y: [0, 12, 0] }}
+              transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+              className="h-2 w-1.5 rounded-full bg-[#FF781F]"
+            />
           </div>
         </div>
       </div>
