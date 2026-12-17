@@ -5,19 +5,36 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls, Stars } from "@react-three/drei";
 import * as THREE from "three";
 
-function HolographicCore() {
-  const coreRef = useRef<THREE.Group>(null);
-  const ring1Ref = useRef<THREE.Mesh>(null);
-  const ring2Ref = useRef<THREE.Mesh>(null);
-  const ring3Ref = useRef<THREE.Mesh>(null);
+function SemiconductorChip() {
+  const chipRef = useRef<THREE.Group>(null);
+  const pulseRingRef = useRef<THREE.Mesh>(null);
 
-  const satellites = useMemo(() => {
-    return Array.from({ length: 18 }, (_, i) => {
-      const angle = (i / 18) * Math.PI * 2;
-      const radius = 2.05 + (i % 3) * 0.28;
-      const y = Math.sin(i * 1.7) * 0.65;
+  // Pins along all 4 edges of the chip
+  const pins = useMemo(() => {
+    const list: { pos: [number, number, number]; rot: [number, number, number]; isOrange: boolean }[] = [];
+    const count = 9;
+    const spacing = 0.24;
+    const offset = ((count - 1) * spacing) / 2;
+
+    for (let i = 0; i < count; i++) {
+      const p = i * spacing - offset;
+      // Top & Bottom edges
+      list.push({ pos: [p, 0, 1.32], rot: [0, 0, 0], isOrange: i % 3 === 0 });
+      list.push({ pos: [p, 0, -1.32], rot: [0, 0, 0], isOrange: i % 3 === 1 });
+      // Left & Right edges
+      list.push({ pos: [1.32, 0, p], rot: [0, Math.PI / 2, 0], isOrange: i % 3 === 2 });
+      list.push({ pos: [-1.32, 0, p], rot: [0, Math.PI / 2, 0], isOrange: i % 3 === 0 });
+    }
+    return list;
+  }, []);
+
+  // Floating data particles above the chip
+  const particles = useMemo(() => {
+    return Array.from({ length: 24 }, (_, i) => {
+      const angle = (i / 24) * Math.PI * 2;
+      const r = 0.9 + (i % 4) * 0.35;
       return {
-        pos: [Math.cos(angle) * radius, y, Math.sin(angle) * radius] as [number, number, number],
+        pos: [Math.cos(angle) * r, 0.45 + (i % 3) * 0.25, Math.sin(angle) * r] as [number, number, number],
         isOrange: i % 2 === 0,
       };
     });
@@ -25,71 +42,82 @@ function HolographicCore() {
 
   useFrame(({ clock, pointer }) => {
     const t = clock.getElapsedTime();
-    if (coreRef.current) {
-      coreRef.current.rotation.y = t * 0.22 + pointer.x * 0.3;
-      coreRef.current.rotation.x = t * 0.08 + pointer.y * 0.18;
+    if (chipRef.current) {
+      chipRef.current.position.y = Math.sin(t * 1.1) * 0.1;
+      chipRef.current.rotation.y = Math.sin(t * 0.35) * 0.25 + pointer.x * 0.35;
+      chipRef.current.rotation.x = 0.52 + pointer.y * 0.2;
     }
-    if (ring1Ref.current) {
-      ring1Ref.current.rotation.z = t * 0.35;
-      ring1Ref.current.rotation.x = 0.65;
-    }
-    if (ring2Ref.current) {
-      ring2Ref.current.rotation.z = -t * 0.28;
-      ring2Ref.current.rotation.y = 0.85;
-    }
-    if (ring3Ref.current) {
-      ring3Ref.current.rotation.x = t * 0.22;
-      ring3Ref.current.rotation.z = 0.45;
+    if (pulseRingRef.current) {
+      const s = 1 + Math.sin(t * 2.2) * 0.08;
+      pulseRingRef.current.scale.set(s, s, 1);
     }
   });
 
   return (
-    <group>
-      <group ref={coreRef}>
-        {/* Inner luminous core */}
-        <mesh>
-          <icosahedronGeometry args={[1.18, 2]} />
+    <group ref={chipRef} rotation={[0.52, -0.3, 0]}>
+      {/* Main Silicon Substrate */}
+      <mesh>
+        <boxGeometry args={[2.45, 0.16, 2.45]} />
+        <meshStandardMaterial
+          color="#071426"
+          roughness={0.3}
+          metalness={0.75}
+          emissive="#0b2447"
+          emissiveIntensity={0.4}
+        />
+      </mesh>
+
+      {/* Glowing Blue Circuit Border */}
+      <mesh position={[0, 0.09, 0]}>
+        <boxGeometry args={[2.15, 0.02, 2.15]} />
+        <meshBasicMaterial color="#168BFF" wireframe transparent opacity={0.45} />
+      </mesh>
+
+      {/* Inner Raised Processor Die */}
+      <mesh position={[0, 0.15, 0]}>
+        <boxGeometry args={[1.25, 0.14, 1.25]} />
+        <meshStandardMaterial
+          color="#0B192A"
+          roughness={0.2}
+          metalness={0.85}
+          emissive="#168BFF"
+          emissiveIntensity={0.35}
+        />
+      </mesh>
+
+      {/* Central Pulsing Orange AI Core */}
+      <mesh position={[0, 0.24, 0]}>
+        <cylinderGeometry args={[0.36, 0.36, 0.04, 32]} />
+        <meshBasicMaterial color="#FF781F" />
+      </mesh>
+
+      {/* Pulsing Energy Ring */}
+      <mesh ref={pulseRingRef} position={[0, 0.24, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.48, 0.54, 48]} />
+        <meshBasicMaterial color="#38BDF8" transparent opacity={0.85} side={THREE.DoubleSide} />
+      </mesh>
+
+      {/* Glowing Pins around all 4 sides */}
+      {pins.map((pin, idx) => (
+        <mesh key={idx} position={pin.pos} rotation={pin.rot}>
+          <boxGeometry args={[0.07, 0.05, 0.24]} />
           <meshStandardMaterial
-            color="#0b2a59"
-            emissive="#168BFF"
-            emissiveIntensity={0.45}
-            roughness={0.25}
-            metalness={0.6}
+            color={pin.isOrange ? "#FF781F" : "#38BDF8"}
+            emissive={pin.isOrange ? "#FF781F" : "#168BFF"}
+            emissiveIntensity={0.9}
+            metalness={0.8}
+            roughness={0.2}
           />
         </mesh>
+      ))}
 
-        {/* Outer geodesic wireframe */}
-        <mesh>
-          <icosahedronGeometry args={[1.28, 2]} />
-          <meshBasicMaterial color="#38BDF8" wireframe transparent opacity={0.45} />
+      {/* Floating Data Nodes */}
+      {particles.map((pt, idx) => (
+        <mesh key={idx} position={pt.pos}>
+          <sphereGeometry args={[0.03, 10, 10]} />
+          <meshBasicMaterial color={pt.isOrange ? "#FF781F" : "#7DD3FC"} />
         </mesh>
-
-        {/* Orbiting data satellites */}
-        {satellites.map((sat, idx) => (
-          <mesh key={idx} position={sat.pos}>
-            <sphereGeometry args={[0.04, 12, 12]} />
-            <meshBasicMaterial color={sat.isOrange ? "#FF781F" : "#7DD3FC"} />
-          </mesh>
-        ))}
-      </group>
-
-      {/* Gyroscopic Orbital Ring 1 (Orange) */}
-      <mesh ref={ring1Ref}>
-        <torusGeometry args={[1.85, 0.022, 16, 120]} />
-        <meshBasicMaterial color="#FF781F" transparent opacity={0.9} />
-      </mesh>
-
-      {/* Gyroscopic Orbital Ring 2 (Electric Blue) */}
-      <mesh ref={ring2Ref}>
-        <torusGeometry args={[2.15, 0.018, 16, 120]} />
-        <meshBasicMaterial color="#168BFF" transparent opacity={0.85} />
-      </mesh>
-
-      {/* Gyroscopic Orbital Ring 3 (Cyan) */}
-      <mesh ref={ring3Ref}>
-        <torusGeometry args={[2.4, 0.012, 16, 120]} />
-        <meshBasicMaterial color="#38BDF8" transparent opacity={0.55} />
-      </mesh>
+      ))}
     </group>
   );
 }
@@ -97,14 +125,14 @@ function HolographicCore() {
 export default function EarthGlobe() {
   return (
     <div className="relative h-[380px] w-full sm:h-[460px] lg:h-[540px]">
-      <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(22,139,255,0.24)_0%,rgba(255,120,31,0.12)_45%,transparent_72%)] blur-2xl" />
-      <Canvas camera={{ position: [0, 0, 6.2], fov: 46 }} dpr={[1, 2]}>
+      <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(22,139,255,0.22)_0%,rgba(255,120,31,0.14)_45%,transparent_72%)] blur-2xl" />
+      <Canvas camera={{ position: [0, 0.6, 5.2], fov: 45 }} dpr={[1, 2]}>
         <ambientLight intensity={1.1} />
-        <pointLight position={[6, 4, 6]} intensity={2.4} color="#38BDF8" />
-        <pointLight position={[-6, -4, 4]} intensity={1.8} color="#FF781F" />
-        <Stars radius={40} depth={30} count={1100} factor={2.5} saturation={0} fade speed={0.8} />
-        <HolographicCore />
-        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.35} />
+        <pointLight position={[5, 5, 5]} intensity={2.5} color="#38BDF8" />
+        <pointLight position={[-5, -3, 4]} intensity={2.0} color="#FF781F" />
+        <Stars radius={40} depth={30} count={950} factor={2.5} saturation={0} fade speed={0.8} />
+        <SemiconductorChip />
+        <OrbitControls enableZoom={false} enablePan={false} />
       </Canvas>
     </div>
   );
