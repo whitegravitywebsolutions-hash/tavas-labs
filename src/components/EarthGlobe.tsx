@@ -91,7 +91,7 @@ function GlobeCore() {
   const infinityGeo = useMemo(() => {
     const points: THREE.Vector3[] = [];
     const segments = 180;
-    const scale = 2.75;
+    const scale = 2.4;
     for (let i = 0; i <= segments; i++) {
       const t = (i / segments) * Math.PI * 2;
       const denom = 1 + Math.sin(t) * Math.sin(t);
@@ -110,7 +110,7 @@ function GlobeCore() {
     for (let i = 0; i < 48; i++) {
       const phi = Math.acos(-1 + (2 * i) / 48);
       const theta = Math.sqrt(48 * Math.PI) * phi;
-      const r = 1.66;
+      const r = 1.5;
       pts.push([
         r * Math.cos(theta) * Math.sin(phi),
         r * Math.sin(theta) * Math.sin(phi),
@@ -141,7 +141,7 @@ function GlobeCore() {
       <group ref={globeRef}>
         {/* Realistic illuminated Earth sphere */}
         <mesh>
-          <sphereGeometry args={[1.6, 64, 64]} />
+          <sphereGeometry args={[1.42, 64, 64]} />
           <meshStandardMaterial
             map={earthTexture ?? undefined}
             roughness={0.55}
@@ -153,7 +153,7 @@ function GlobeCore() {
 
         {/* Deep blue atmospheric rim */}
         <mesh>
-          <sphereGeometry args={[1.66, 48, 48]} />
+          <sphereGeometry args={[1.48, 48, 48]} />
           <meshBasicMaterial
             color="#168BFF"
             transparent
@@ -188,7 +188,7 @@ export default function EarthGlobe() {
   return (
     <div className="relative h-[380px] w-full sm:h-[460px] lg:h-[540px]">
       <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(22,139,255,0.2)_0%,rgba(255,120,31,0.1)_42%,transparent_72%)] blur-2xl" />
-      <Canvas camera={{ position: [0, 0, 5.4], fov: 45 }} dpr={[1, 2]}>
+      <Canvas camera={{ position: [0, 0, 6.4], fov: 46 }} dpr={[1, 2]}>
         <ambientLight intensity={0.75} />
         <pointLight position={[6, 4, 6]} intensity={2.0} color="#168BFF" />
         <pointLight position={[-6, -4, 4]} intensity={1.5} color="#FF781F" />

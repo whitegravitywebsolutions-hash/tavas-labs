@@ -21,9 +21,9 @@ export default function ContactCTA() {
             src="/images/contact-earth.jpg"
             alt="Earth orbital horizon"
             fill
-            className="object-cover opacity-30"
+            className="object-cover object-left opacity-65"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#030914]/95 via-[#071426]/85 to-[#030914]/90" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#030914]/45 via-[#071426]/75 to-[#030914]/95" />
 
           <div className="relative z-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left */}
