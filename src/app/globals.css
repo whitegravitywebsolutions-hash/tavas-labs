@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #030914;
+  --bg-secondary: #071426;
+  --bg-card: #0b192a;
+  --text-primary: #f5f7fa;
+  --text-secondary: #a5b1c2;
+  --accent-orange: #ff781f;
+  --accent-blue: #168bff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #030914;
+  color: #f5f7fa;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #030914;
+  color: #f5f7fa;
+  font-family: var(--font-inter), var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030914;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #162a45;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff781f;
+}
+
+/* Glassmorphism utilities */
+.glass-card {
+  background: rgba(11, 25, 42, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-hover {
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(255, 120, 31, 0.4);
+  box-shadow: 0 12px 40px -10px rgba(22, 139, 255, 0.15), 0 0 24px -6px rgba(255, 120, 31, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Subtle network grid background */
+.network-grid-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(22, 139, 255, 0.12) 1px, transparent 0);
+  background-size: 36px 36px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
