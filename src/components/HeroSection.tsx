@@ -21,6 +21,7 @@ const rotatingWords = ["Design", "Simulation", "Optimisation", "Sustainability"]
 export default function HeroSection() {
   const [wordIndex, setWordIndex] = useState(0);
   const [query, setQuery] = useState("");
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -133,9 +134,30 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column: Hero Chip Video */}
-          <div className="lg:col-span-6">
-            <div className="relative h-[360px] w-full sm:h-[440px] lg:h-[500px] overflow-hidden rounded-3xl">
+          {/* Right Column: Interactive Hero Chip Video */}
+          <div
+            className="lg:col-span-6 [perspective:1000px]"
+            onMouseMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect();
+              const x = ((e.clientX - rect.left) / rect.width - 0.5) * 18;
+              const y = ((e.clientY - rect.top) / rect.height - 0.5) * -18;
+              setTilt({ x, y });
+            }}
+            onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+          >
+            <motion.div
+              animate={{
+                y: [0, -10, 0],
+                rotateX: tilt.y,
+                rotateY: tilt.x,
+              }}
+              transition={{
+                y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+                rotateX: { type: "spring", stiffness: 140, damping: 18 },
+                rotateY: { type: "spring", stiffness: 140, damping: 18 },
+              }}
+              className="relative h-[360px] w-full sm:h-[440px] lg:h-[500px] overflow-hidden rounded-3xl"
+            >
               <video
                 src="/videos/tavas-hero.mp4"
                 autoPlay
@@ -144,7 +166,7 @@ export default function HeroSection() {
                 playsInline
                 className="hero-chip-video h-full w-full object-contain"
               />
-            </div>
+            </motion.div>
           </div>
         </div>
 
