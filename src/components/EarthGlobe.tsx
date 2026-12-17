@@ -12,16 +12,16 @@ function createEarthTexture() {
   const ctx = canvas.getContext("2d");
   if (!ctx) return null;
 
-  // Deep space ocean
+  // Luminous deep-blue ocean
   const oceanGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-  oceanGrad.addColorStop(0, "#030b1a");
-  oceanGrad.addColorStop(0.5, "#061836");
-  oceanGrad.addColorStop(1, "#030b1a");
+  oceanGrad.addColorStop(0, "#081d40");
+  oceanGrad.addColorStop(0.5, "#0f356b");
+  oceanGrad.addColorStop(1, "#081d40");
   ctx.fillStyle = oceanGrad;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // Subtle latitude/longitude grid
-  ctx.strokeStyle = "rgba(22, 139, 255, 0.14)";
+  // Crisp latitude/longitude grid
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
   ctx.lineWidth = 0.8;
   for (let x = 0; x < canvas.width; x += 48) {
     ctx.beginPath();
@@ -52,10 +52,10 @@ function createEarthTexture() {
     ctx.rotate(c.rot);
 
     const grad = ctx.createRadialGradient(0, 0, 8, 0, 0, c.rx);
-    grad.addColorStop(0, "rgba(56, 189, 248, 0.55)");
-    grad.addColorStop(0.6, "rgba(22, 139, 255, 0.35)");
-    grad.addColorStop(0.9, "rgba(255, 120, 31, 0.2)");
-    grad.addColorStop(1, "rgba(4, 15, 36, 0)");
+    grad.addColorStop(0, "rgba(125, 211, 252, 0.85)");
+    grad.addColorStop(0.55, "rgba(22, 139, 255, 0.55)");
+    grad.addColorStop(0.88, "rgba(255, 120, 31, 0.35)");
+    grad.addColorStop(1, "rgba(8, 29, 64, 0)");
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.ellipse(0, 0, c.rx, c.ry, 0, 0, Math.PI * 2);
@@ -141,10 +141,10 @@ function GlobeCore() {
           <sphereGeometry args={[1.42, 64, 64]} />
           <meshStandardMaterial
             map={earthTexture ?? undefined}
-            roughness={0.45}
-            metalness={0.25}
-            emissive="#0b2447"
-            emissiveIntensity={0.55}
+            roughness={0.35}
+            metalness={0.2}
+            emissive="#164e96"
+            emissiveIntensity={0.85}
           />
         </mesh>
 
@@ -183,9 +183,9 @@ export default function EarthGlobe() {
     <div className="relative h-[380px] w-full sm:h-[460px] lg:h-[540px]">
       <div className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_center,rgba(22,139,255,0.22)_0%,rgba(255,120,31,0.12)_42%,transparent_72%)] blur-2xl" />
       <Canvas camera={{ position: [0, 0, 6.4], fov: 46 }} dpr={[1, 2]}>
-        <ambientLight intensity={0.8} />
-        <pointLight position={[6, 4, 6]} intensity={2.2} color="#168BFF" />
-        <pointLight position={[-6, -4, 4]} intensity={1.6} color="#FF781F" />
+        <ambientLight intensity={1.25} />
+        <pointLight position={[6, 4, 6]} intensity={2.6} color="#38BDF8" />
+        <pointLight position={[-6, -4, 4]} intensity={1.9} color="#FF781F" />
         <Stars radius={40} depth={30} count={1100} factor={2.5} saturation={0} fade speed={0.8} />
         <GlobeCore />
         <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.32} />
