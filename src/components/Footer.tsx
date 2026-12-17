@@ -93,7 +93,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-[11px] text-[#A5B1C2] sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} TAVAS Labs. All rights reserved.</p>
+          <p>&copy; 2026 TAVAS Labs. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-5">
             <Link href="/about" className="hover:text-[#F5F7FA]">Privacy Policy</Link>
             <Link href="/about" className="hover:text-[#F5F7FA]">Terms of Service</Link>
