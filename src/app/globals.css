@@ -72,6 +72,12 @@ body {
   background-size: 36px 36px;
 }
 
+.hero-chip-video {
+  mix-blend-mode: screen;
+  background: transparent;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

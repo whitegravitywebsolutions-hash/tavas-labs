@@ -142,7 +142,7 @@ export default function HeroSection() {
                 loop
                 muted
                 playsInline
-                className="h-full w-full object-contain"
+                className="hero-chip-video h-full w-full object-contain"
               />
             </div>
           </div>
