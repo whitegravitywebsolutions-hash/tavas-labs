@@ -7,6 +7,7 @@ import ServiceLines from "@/components/ServiceLines";
 import WhoWeServe from "@/components/WhoWeServe";
 import IndustriesGrid from "@/components/IndustriesGrid";
 import EngagementModels from "@/components/EngagementModels";
+import FAQSection from "@/components/FAQSection";
 import ContactCTA from "@/components/ContactCTA";
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       <WhoWeServe />
       <IndustriesGrid />
       <EngagementModels />
+      <FAQSection />
       <ContactCTA />
     </>
   );
