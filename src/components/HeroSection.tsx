@@ -26,13 +26,6 @@ export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      videoRef.current?.play().catch(() => {});
-    }, 2000);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
     const interval = setInterval(() => {
       setWordIndex((prev) => (prev + 1) % rotatingWords.length);
     }, 2600);
@@ -169,9 +162,18 @@ export default function HeroSection() {
               <video
                 ref={videoRef}
                 src="/videos/tavas-hero.mp4"
+                autoPlay
                 loop
                 muted
                 playsInline
+                onLoadedMetadata={(e) => {
+                  e.currentTarget.currentTime = 3;
+                }}
+                onTimeUpdate={(e) => {
+                  if (e.currentTarget.currentTime < 3) {
+                    e.currentTarget.currentTime = 3;
+                  }
+                }}
                 className="hero-chip-video h-full w-full scale-125 object-contain"
               />
             </motion.div>
