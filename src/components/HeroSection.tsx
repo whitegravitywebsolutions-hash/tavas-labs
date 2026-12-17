@@ -133,9 +133,18 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column: Interactive 3D Globe */}
+          {/* Right Column: Hero Chip Video */}
           <div className="lg:col-span-6">
-            <EarthGlobe />
+            <div className="relative h-[360px] w-full sm:h-[440px] lg:h-[500px] overflow-hidden rounded-3xl">
+              <video
+                src="/videos/tavas-hero.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="h-full w-full object-contain"
+              />
+            </div>
           </div>
         </div>
 
