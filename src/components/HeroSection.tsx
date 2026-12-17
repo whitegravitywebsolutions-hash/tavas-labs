@@ -23,6 +23,14 @@ export default function HeroSection() {
   const [query, setQuery] = useState("");
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const heroRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      videoRef.current?.play().catch(() => {});
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -159,8 +167,8 @@ export default function HeroSection() {
               className="relative h-[400px] w-full sm:h-[480px] lg:h-[560px] mix-blend-screen"
             >
               <video
+                ref={videoRef}
                 src="/videos/tavas-hero.mp4"
-                autoPlay
                 loop
                 muted
                 playsInline
