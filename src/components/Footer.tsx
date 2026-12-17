@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Mail } from "lucide-react";
 
 export default function Footer() {
@@ -8,13 +9,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Column 1 */}
           <div className="space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#FF781F]/40 bg-[#0B192A]">
-                <span className="text-sm font-bold text-[#FF781F]">T</span>
+            <Link href="/" className="inline-flex items-center">
+              <div className="rounded-lg bg-white/95 px-2.5 py-1 shadow-md">
+                <Image
+                  src="/images/tavas-logo.jpg"
+                  alt="TAVAS Labs - Intelligence by Design"
+                  width={150}
+                  height={44}
+                  className="h-9 w-auto object-contain"
+                />
               </div>
-              <span className="text-lg font-bold text-[#F5F7FA]">
-                TAVAS<span className="font-normal text-[#A5B1C2]">Labs</span>
-              </span>
             </Link>
             <p className="text-xs text-[#A5B1C2] leading-relaxed">
               Building intelligent solutions for a smarter, more sustainable world.

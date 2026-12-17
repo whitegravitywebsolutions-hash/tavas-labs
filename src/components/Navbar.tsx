@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
@@ -55,13 +56,17 @@ export default function Navbar() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#FF781F]/40 bg-[#0B192A] shadow-[0_0_15px_rgba(255,120,31,0.2)] transition-transform group-hover:scale-105">
-            <span className="text-sm font-bold text-[#FF781F]">T</span>
+        <Link href="/" className="flex items-center group">
+          <div className="rounded-lg bg-white/95 px-2.5 py-1 shadow-md transition-transform group-hover:scale-105">
+            <Image
+              src="/images/tavas-logo.jpg"
+              alt="TAVAS Labs - Intelligence by Design"
+              width={140}
+              height={40}
+              className="h-8 w-auto object-contain"
+              priority
+            />
           </div>
-          <span className="text-lg font-bold tracking-tight text-[#F5F7FA]">
-            TAVAS<span className="font-normal text-[#A5B1C2]">Labs</span>
-          </span>
         </Link>
 
         {/* Desktop Nav */}
