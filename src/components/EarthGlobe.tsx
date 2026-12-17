@@ -97,18 +97,36 @@ function SemiconductorChip() {
         <meshBasicMaterial color="#38BDF8" transparent opacity={0.85} side={THREE.DoubleSide} />
       </mesh>
 
-      {/* Glowing Pins around all 4 sides */}
+      {/* Glowing Pins & Radiating Circuit Traces around all 4 sides */}
       {pins.map((pin, idx) => (
-        <mesh key={idx} position={pin.pos} rotation={pin.rot}>
-          <boxGeometry args={[0.07, 0.05, 0.24]} />
-          <meshStandardMaterial
-            color={pin.isOrange ? "#FF781F" : "#38BDF8"}
-            emissive={pin.isOrange ? "#FF781F" : "#168BFF"}
-            emissiveIntensity={0.9}
-            metalness={0.8}
-            roughness={0.2}
-          />
-        </mesh>
+        <group key={idx}>
+          <mesh position={pin.pos} rotation={pin.rot}>
+            <boxGeometry args={[0.07, 0.05, 0.24]} />
+            <meshStandardMaterial
+              color={pin.isOrange ? "#FF781F" : "#38BDF8"}
+              emissive={pin.isOrange ? "#FF781F" : "#168BFF"}
+              emissiveIntensity={0.95}
+              metalness={0.8}
+              roughness={0.2}
+            />
+          </mesh>
+          {/* Radiating circuit trace */}
+          <mesh
+            position={[
+              pin.pos[0] * 1.48,
+              -0.02,
+              pin.pos[2] * 1.48,
+            ]}
+            rotation={pin.rot}
+          >
+            <boxGeometry args={[0.022, 0.012, 1.15]} />
+            <meshBasicMaterial
+              color={pin.isOrange ? "#FF781F" : "#168BFF"}
+              transparent
+              opacity={0.55}
+            />
+          </mesh>
+        </group>
       ))}
 
       {/* Floating Data Nodes */}
