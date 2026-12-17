@@ -59,12 +59,12 @@ export default function ContactCTA() {
 
             {/* Right: Clean Visual + Email Card */}
             <div className="lg:col-span-6 space-y-5">
-              <div className="relative h-40 w-full overflow-hidden rounded-2xl border border-white/10">
+              <div className="relative h-48 w-full overflow-hidden rounded-2xl border border-[#168BFF]/30 shadow-[0_0_25px_rgba(22,139,255,0.18)]">
                 <Image
                   src="/images/contact-earth.jpg"
                   alt="Earth orbital horizon"
                   fill
-                  className="object-cover"
+                  className="object-cover object-center brightness-125 contrast-105"
                 />
               </div>
 
